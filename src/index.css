@@ -324,6 +324,57 @@ button {
   font-size: 14px;
 }
 
+.project-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 9px;
+  border: 1px solid #287df055;
+  border-radius: 999px;
+  background: #0d1930;
+  color: #a8cbff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-content h3 {
+  margin-bottom: 8px;
+}
+
+.project-content h4 {
+  margin: 0 0 14px;
+  color: #d3e2fb;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.project-tech span {
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #ffffff0d;
+  color: #b8c6df;
+  font-size: 12px;
+}
+
+.project-link {
+  display: inline-block;
+  color: #7db4ff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: #a8cbff;
+  text-decoration: underline;
+}
+
 /* ACHIEVEMENTS */
 
 .achievement-grid {
@@ -374,6 +425,96 @@ button {
   color: #9caac5;
   line-height: 1.8;
   font-size: 14px;
+}
+
+.promptwar-card {
+  grid-column: 1 / -1;
+  overflow: hidden;
+}
+
+.promptwar-card h4 {
+  margin: 24px 0 12px;
+  color: #a8cbff;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.promptwar-card h3 {
+  font-size: 20px;
+}
+
+.promptwar-result,
+.promptwar-project {
+  margin-top: 24px;
+  padding-top: 4px;
+}
+
+.promptwar-result h4,
+.promptwar-project h4 {
+  margin-top: 0;
+}
+
+.promptwar-result p {
+  margin: 4px 0;
+}
+
+.promptwar-proof,
+.promptwar-problem-image {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  margin-top: 18px;
+  border: 1px solid #ffffff18;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #080f1e;
+}
+
+.promptwar-project h3 {
+  margin: 8px 0 18px;
+  color: #7db4ff;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.promptwar-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+
+.promptwar-gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  border: 1px solid #ffffff18;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #080f1e;
+}
+
+.promptwar-gallery-button {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.promptwar-gallery-button:focus-visible {
+  outline: 2px solid #70aeff;
+  outline-offset: 4px;
+}
+
+.promptwar-gallery-button img {
+  transition: transform 0.3s ease;
+}
+
+.promptwar-gallery-button:hover img {
+  transform: scale(1.03);
 }
 
 /* CONTACT */
@@ -460,6 +601,14 @@ footer {
   }
 
   .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promptwar-card {
+    grid-column: auto;
+  }
+
+  .promptwar-gallery {
     grid-template-columns: 1fr;
   }
 

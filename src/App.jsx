@@ -95,6 +95,7 @@ function App() {
   const [ubaGalleryOpen, setUbaGalleryOpen] = useState(false);
   const [selectedUbaEvent, setSelectedUbaEvent] = useState(null);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+  const [promptwarPhoto, setPromptwarPhoto] = useState(null);
   const ubaTriggerRef = useRef(null);
   const ubaCloseButtonRef = useRef(null);
 
@@ -108,7 +109,7 @@ function App() {
   };
 
   useEffect(() => {
-    if (!ubaGalleryOpen) return undefined;
+    if (!ubaGalleryOpen && !promptwarPhoto) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -117,14 +118,16 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [ubaGalleryOpen]);
+  }, [ubaGalleryOpen, promptwarPhoto]);
 
   useEffect(() => {
-    if (!ubaGalleryOpen) return undefined;
+    if (!ubaGalleryOpen && !promptwarPhoto) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key !== "Escape") return;
-      if (lightboxPhoto) {
+      if (promptwarPhoto) {
+        setPromptwarPhoto(null);
+      } else if (lightboxPhoto) {
         setLightboxPhoto(null);
       } else {
         closeUbaGallery();
@@ -133,7 +136,7 @@ function App() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [ubaGalleryOpen, lightboxPhoto]);
+  }, [ubaGalleryOpen, lightboxPhoto, promptwarPhoto]);
 
   return (
     <div className="portfolio">
@@ -264,6 +267,35 @@ function App() {
                 milestones.
               </p>
             </article>
+            <article className="project-card">
+              <div className="project-content">
+                <span className="project-tag">Individual Project</span>
+                <h3>KAAPPAAN</h3>
+                <h4>AI-Powered Disaster Intelligence &amp; Response Platform</h4>
+                <p>
+                  An AI-powered disaster-management platform that combines
+                  image analysis and geospatial technology to support disaster
+                  assessment, risk identification, and emergency response
+                  coordination.
+                </p>
+                <div className="project-tech">
+                  <span>Python</span>
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                  <span>Leaflet</span>
+                  <span>OpenStreetMap</span>
+                </div>
+                <a
+                  href="https://github.com/arulvinayagamoorthikannan/Kaappaan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-link"
+                >
+                  View on GitHub ↗
+                </a>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -289,6 +321,82 @@ function App() {
                 Participated with the project Activity Planner for Academic
                 Events and Milestones.
               </p>
+            </article>
+
+            <article className="achievement-card promptwar-card">
+              <span className="achievement-icon" aria-hidden="true">🏆</span>
+
+              <h3>PromptWars × TechSpark</h3>
+
+              <span className="achievement-tag">23rd Rank | 94.53/100</span>
+
+              <p>
+                Participated in PromptWars, conducted by TechSpark
+                at Rajalakshmi Institute of Technology.
+              </p>
+
+              <div className="promptwar-result">
+                <h4>My Achievement</h4>
+                <p><strong>Rank:</strong> 23rd</p>
+                <p><strong>AI Evaluation Score:</strong> 94.53/100</p>
+
+                <img
+                  src="/images/promptwar/promptwar-proof.jpeg"
+                  alt="PromptWars AI evaluation score and leaderboard proof"
+                  className="promptwar-proof"
+                />
+              </div>
+
+              <div className="promptwar-project">
+                <h4>Problem Statement</h4>
+                <h3>Agentic AI-Powered Disaster Assessment &amp; Response System</h3>
+
+                <img
+                  src="/images/kaappaan/problem-statement.webp"
+                  alt="PromptWars TechSpark problem statement"
+                  className="promptwar-problem-image"
+                />
+
+                <h4>My Project – KAAPPAAN</h4>
+                <p>
+                  KAAPPAAN is an AI-powered disaster intelligence and
+                  response platform designed to analyze satellite imagery,
+                  UAV footage and geographical information to identify
+                  disaster-affected areas, detect important objects,
+                  estimate real-world locations and support risk assessment
+                  and emergency response planning.
+                </p>
+
+                <h4>Project Screenshots</h4>
+
+                <div className="promptwar-gallery">
+                  {[
+                    ["dashboard.png", "KAAPPAAN Dashboard"],
+                    ["disaster-map.png", "KAAPPAAN Disaster Map"],
+                    ["emergency-response.png", "KAAPPAAN Emergency Response"],
+                    ["situation-reports.png", "KAAPPAAN Situation Reports"],
+                  ].map(([file, alt]) => (
+                    <button
+                      className="promptwar-gallery-button"
+                      type="button"
+                      key={file}
+                      onClick={() => setPromptwarPhoto({ src: `/images/kaappaan/${file}`, alt })}
+                      aria-label={`View ${alt} full screen`}
+                    >
+                      <img src={`/images/kaappaan/${file}`} alt={alt} />
+                    </button>
+                  ))}
+                </div>
+
+                <a
+                  href="https://github.com/arulvinayagamoorthikannan/Kaappaan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-link"
+                >
+                  View KAAPPAAN on GitHub ↗
+                </a>
+              </div>
             </article>
 
             <article className="achievement-card uba-achievement-card">
@@ -396,6 +504,28 @@ function App() {
                   ) : (
                     <p className="uba-gallery-empty">UBA events will appear here soon.</p>
                   )}
+                </div>
+              )}
+
+              {promptwarPhoto && (
+                <div
+                  className="uba-lightbox-backdrop"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="KAAPPAAN project screenshot"
+                  onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) setPromptwarPhoto(null);
+                  }}
+                >
+                  <button
+                    className="uba-lightbox-close"
+                    type="button"
+                    onClick={() => setPromptwarPhoto(null)}
+                    aria-label="Close project screenshot"
+                  >
+                    <X />
+                  </button>
+                  <img src={promptwarPhoto.src} alt={promptwarPhoto.alt} />
                 </div>
               )}
             </div>
