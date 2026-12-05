@@ -300,9 +300,10 @@ function App() {
                   href="https://github.com/arulvinayagamoorthikannan/Kaappaan"
                   target="_blank"
                   rel="noreferrer"
-                  className="project-link"
+                  className="project-link internpath-github-link"
                 >
-                  View on GitHub ↗
+                  <GitFork size={16} aria-hidden="true" />
+                  View on GitHub
                 </a>
               </div>
             </article>
