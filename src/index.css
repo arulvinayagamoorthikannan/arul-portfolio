@@ -375,6 +375,27 @@ button {
   text-decoration: underline;
 }
 
+.internpath-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 9px 13px;
+  border: 1px solid #ffd16655;
+  border-radius: 7px;
+  background: #ffd16612;
+  color: #ffd166;
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.internpath-github-link:hover {
+  transform: translateY(-2px);
+  border-color: #ffd166aa;
+  background: #ffd16622;
+  color: #ffe09a;
+  text-decoration: none;
+}
+
 /* ACHIEVEMENTS */
 
 .achievement-grid {
@@ -435,7 +456,10 @@ button {
 .promptwar-card h4 {
   margin: 24px 0 12px;
   color: #a8cbff;
-  font-size: 14px;
+  font-family: inherit;
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-weight: 700;
+  line-height: 1.45;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -471,11 +495,14 @@ button {
   background: #080f1e;
 }
 
-.promptwar-project h3 {
+.promptwar-project .promptwar-problem-title {
   margin: 8px 0 18px;
   color: #7db4ff;
-  font-size: 22px;
+  font-family: inherit;
+  font-size: clamp(18px, 2.1vw, 24px);
+  font-weight: 700;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .promptwar-gallery {

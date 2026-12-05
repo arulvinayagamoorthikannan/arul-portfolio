@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Camera,
   CodeXml,
+  GitFork,
   MapPin,
   Mail,
   Menu,
@@ -254,6 +255,15 @@ function App() {
               <h3>InternPath</h3>
               <p>A platform concept to help college students discover
                 internships and prepare for career opportunities.</p>
+              <a
+                href="https://github.com/arulvinayagamoorthikannan/InternPath"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link internpath-github-link"
+              >
+                <GitFork size={16} aria-hidden="true" />
+                View on GitHub
+              </a>
             </article>
             <article className="project-card">
               <h3>C-Friendly</h3>
@@ -349,7 +359,9 @@ function App() {
 
               <div className="promptwar-project">
                 <h4>Problem Statement</h4>
-                <h3>Agentic AI-Powered Disaster Assessment &amp; Response System</h3>
+                <h5 className="promptwar-problem-title">
+                  Agentic AI-Powered Disaster Assessment &amp; Response System
+                </h5>
 
                 <img
                   src="/images/kaappaan/problem-statement.webp"
